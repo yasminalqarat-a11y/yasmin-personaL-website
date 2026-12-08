@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasmeen Mohamed | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b32;
+      --panel-light: #192441;
+      --text: #f4f5ff;
+      --muted: #b5bfd8;
+      --pink: #ff77b7;
+      --purple: #9b8cff;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at 85% 10%, rgba(155,140,255,.18), transparent 28%),
+                  radial-gradient(circle at 10% 35%, rgba(255,119,183,.12), transparent 25%), var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,16,32,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: .5px; }
+    .logo span { color: var(--pink); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .nav-links a { color: var(--muted); font-size: .92rem; transition: .2s; }
+    .nav-links a:hover { color: var(--pink); }
+    .hero { min-height: 82vh; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 45px; padding: 75px 0; }
+    .eyebrow { color: var(--pink); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1.08; margin: 15px 0 22px; }
+    h1 span { background: linear-gradient(90deg, var(--pink), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); max-width: 620px; font-size: 1.08rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 30px; font-weight: 700; transition: transform .2s, opacity .2s; }
+    .btn:hover { transform: translateY(-3px); opacity: .9; }
+    .primary { color: #111426; background: linear-gradient(100deg, var(--pink), var(--purple)); }
+    .secondary { border: 1px solid var(--line); color: var(--text); }
+    .profile-card {
+      background: linear-gradient(145deg, rgba(155,140,255,.22), rgba(255,119,183,.12));
+      border: 1px solid var(--line); border-radius: 28px; padding: 34px; text-align: center;
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+    .initials {
+      width: 175px; height: 175px; margin: 0 auto 22px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 3.6rem; font-weight: 900;
+      color: white; background: linear-gradient(135deg, #ff77b7, #796dff);
+      border: 8px solid rgba(255,255,255,.12); box-shadow: 0 0 45px rgba(155,140,255,.25);
+    }
+    .profile-card h2 { font-size: 1.4rem; }
+    .profile-card p { color: var(--muted); font-size: .95rem; margin-top: 5px; }
+    section { padding: 78px 0; }
+    .section-title { margin-bottom: 30px; }
+    .section-title .eyebrow { margin-bottom: 8px; display: block; }
+    h2.section-heading { font-size: clamp(2rem, 4vw, 2.8rem); }
+    .section-title p { color: var(--muted); margin-top: 8px; }
+    .about-grid, .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: rgba(19,27,50,.88); border: 1px solid var(--line);
+      border-radius: 20px; padding: 25px; transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(255,119,183,.55); }
+    .card h3 { font-size: 1.2rem; margin-bottom: 9px; }
+    .card p, .card li { color: var(--muted); }
+    .card ul { padding-left: 20px; margin-top: 8px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .tag { padding: 7px 13px; border-radius: 20px; background: var(--panel-light); border: 1px solid var(--line); color: #e7e5ff; font-size: .88rem; }
+    .contact-box { background: linear-gradient(120deg, rgba(255,119,183,.13), rgba(155,140,255,.15)); border: 1px solid var(--line); border-radius: 24px; padding: 35px; }
+    .contact-box p { color: var(--muted); margin: 8px 0 20px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+    @media (max-width: 760px) {
+      nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 12px 17px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 65px 0; }
+      .profile-card { max-width: 420px; }
+      .about-grid, .cards { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Yasmeen<span>.</span></a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Welcome to my portfolio</div>
+        <h1>Hi, I'm<br><span>Yasmeen Mohamed</span></h1>
+        <p>I'm a first-year Computer and Information Technology student who enjoys learning about technology, programming, and building creative projects. I'm always excited to develop my skills and explore new ideas.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#projects">View My Work</a>
+          <a class="btn secondary" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="initials">YM</div>
+        <h2>Yasmeen Mohamed</h2>
+        <p>Computer &amp; Information Technology Student</p>
+      </div>
+    </section>
+
+    <section class="container" id="about">
+      <div class="section-title">
+        <span class="eyebrow">Get to know me</span>
+        <h2 class="section-heading">About Me</h2>
+        <p>A little introduction about who I am and what I am working toward.</p>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>My name is Yasmeen Mohamed. I am a first-year student with an interest in computer science and technology. I enjoy learning step by step, solving problems, and turning ideas into practical projects.</p>
+        </div>
+        <div class="card">
+          <h3>My Goal</h3>
+          <p>My goal is to strengthen my programming and technical skills, gain practical experience, and keep growing as a future technology professional.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="education">
+      <div class="section-title">
+        <span class="eyebrow">My background</span>
+        <h2 class="section-heading">Education &amp; Certificates</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>Innovation University</h3>
+          <p><strong>Faculty:</strong> Computers and Information Technology</p>
+          <p><strong>Level:</strong> First Year</p>
+          <p>I am building my foundation in computing, programming, and information technology.</p>
+        </div>
+        <div class="card">
+          <h3>Cisco Course</h3>
+          <p>Completed a Cisco course and earned a certificate, adding to my knowledge of information technology.</p>
+          <div class="tag-list"><span class="tag">Cisco</span><span class="tag">Certificate</span><span class="tag">Learning</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="projects">
+      <div class="section-title">
+        <span class="eyebrow">What I've worked on</span>
+        <h2 class="section-heading">My Projects</h2>
+        <p>Some of the projects I have explored during my learning journey.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>Arduino Health Monitor</h3>
+          <p>A project exploring how Arduino can be used in a health-monitoring concept through electronics and technology.</p>
+          <div class="tag-list"><span class="tag">Arduino</span><span class="tag">Electronics</span><span class="tag">Health Technology</span></div>
+        </div>
+        <div class="card">
+          <h3>C++ Project</h3>
+          <p>A programming project created while learning C++ and practicing the fundamentals of writing and organizing code.</p>
+          <div class="tag-list"><span class="tag">C++</span><span class="tag">Programming</span><span class="tag">Problem Solving</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="skills">
+      <div class="section-title">
+        <span class="eyebrow">What I'm learning</span>
+        <h2 class="section-heading">Skills &amp; Interests</h2>
+        <p>Technologies and areas I am developing through my studies and practice.</p>
+      </div>
+      <div class="card">
+        <div class="tag-list">
+          <span class="tag">C++ Fundamentals</span>
+          <span class="tag">HTML &amp; CSS</span>
+          <span class="tag">Computer Fundamentals</span>
+          <span class="tag">Information Technology</span>
+          <span class="tag">Arduino</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Continuous Learning</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="contact-box">
+        <span class="eyebrow">Let's connect</span>
+        <h2 class="section-heading">Contact Me</h2>
+        <p>Thank you for visiting my portfolio. Feel free to contact me by email.</p>
+        <a class="btn primary" href="mailto:yasminalqarat@gmail.com">Send Me an Email</a>
+        <p style="margin-top:18px; margin-bottom:0;">yasminalqarat@gmail.com</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Yasmeen Mohamed. All rights reserved.</div>
+  </footer>
+</body>
+</html>
